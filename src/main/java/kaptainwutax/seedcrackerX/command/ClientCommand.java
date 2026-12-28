@@ -4,12 +4,12 @@ import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import kaptainwutax.seedcrackerX.init.ClientCommands;
 import kaptainwutax.seedcrackerX.util.Log;
-import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
+import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 
-import static net.fabricmc.fabric.api.client.command.v2.ClientCommands.*;
+import static net.minecraft.commands.Commands.*;
 
 public abstract class ClientCommand {
 
@@ -22,12 +22,12 @@ public abstract class ClientCommand {
 
     public abstract String getName();
 
-    public abstract void build(LiteralArgumentBuilder<FabricClientCommandSource> builder);
+    public abstract void build(LiteralArgumentBuilder<CommandSourceStack> builder);
 
-    public final void register(CommandDispatcher<FabricClientCommandSource> dispatcher) {
-        LiteralArgumentBuilder<FabricClientCommandSource> builder = literal(this.getName());
+    public final void register(CommandDispatcher<CommandSourceStack> dispatcher) {
+        LiteralArgumentBuilder<CommandSourceStack> builder = literal(this.getName());
         this.build(builder);
-        LiteralArgumentBuilder<FabricClientCommandSource> seedCrackerRootCommand = literal(ClientCommands.PREFIX)
+        LiteralArgumentBuilder<CommandSourceStack> seedCrackerRootCommand = literal(ClientCommands.PREFIX)
         .executes(context -> {
             Log.error("Error: please enter a valid seedcracker command");
             return 1;

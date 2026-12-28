@@ -6,7 +6,7 @@ import com.seedfinding.mcfeature.structure.Structure;
 import kaptainwutax.seedcrackerX.Features;
 import kaptainwutax.seedcrackerX.cracker.storage.DataStorage;
 import kaptainwutax.seedcrackerX.cracker.storage.ScheduledSet;
-import net.fabricmc.loader.api.FabricLoader;
+import net.neoforged.fml.loading.FMLPaths;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.Connection;
 import net.minecraft.world.level.storage.LevelResource;
@@ -27,7 +27,7 @@ import java.util.Scanner;
 public class StructureSave {
     private static final Logger logger = LoggerFactory.getLogger("structureSave");
 
-    public static final Path saveDir = Paths.get(FabricLoader.getInstance().getConfigDir().toFile().toString(), "SeedCrackerX saved structures");
+    public static final Path saveDir = Paths.get(FMLPaths.CONFIGDIR.get().toFile().toString(), "SeedCrackerX saved structures");
 
     public static void saveStructures(ScheduledSet<DataStorage.Entry<Feature.Data<?>>> baseData) {
         try {

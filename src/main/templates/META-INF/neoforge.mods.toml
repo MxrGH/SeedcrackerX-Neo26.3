@@ -1,0 +1,31 @@
+license="MIT"
+issueTrackerURL="https://github.com/19MisterX98/SeedcrackerX/issues"
+
+[[mods]]
+modId="seedcrackerx"
+version="${mod_version}"
+displayName="SeedCrackerX"
+logoFile="assets/seedcrackerx/icon.png"
+authors="KaptainWutax, 19MisterX98"
+description="Used for finding the seed of multiplayer or singleplayer worlds."
+
+[[mixins]]
+config="seedcracker.mixins.json"
+
+[[dependencies.seedcrackerx]]
+modId="neoforge"
+type="required"
+versionRange="[${neo_version},)"
+side="CLIENT"
+
+[[dependencies.seedcrackerx]]
+modId="minecraft"
+type="required"
+versionRange="[26.3]"
+side="CLIENT"
+
+[[dependencies.seedcrackerx]]
+modId="cloth_config"
+type="required"
+versionRange="[26.3,)"
+side="CLIENT"

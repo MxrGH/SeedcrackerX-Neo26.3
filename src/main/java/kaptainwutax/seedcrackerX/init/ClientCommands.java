@@ -9,7 +9,7 @@ import kaptainwutax.seedcrackerX.command.FinderCommand;
 import kaptainwutax.seedcrackerX.command.GuiCommand;
 import kaptainwutax.seedcrackerX.command.RenderCommand;
 import kaptainwutax.seedcrackerX.command.VersionCommand;
-import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
+import net.minecraft.commands.CommandSourceStack;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -37,7 +37,7 @@ public class ClientCommands {
         COMMANDS.add(DATABASE = new DatabaseCommand());
     }
 
-    public static void registerCommands(CommandDispatcher<FabricClientCommandSource> dispatcher) {
+    public static void registerCommands(CommandDispatcher<CommandSourceStack> dispatcher) {
         COMMANDS.forEach(clientCommand -> clientCommand.register(dispatcher));
     }
 

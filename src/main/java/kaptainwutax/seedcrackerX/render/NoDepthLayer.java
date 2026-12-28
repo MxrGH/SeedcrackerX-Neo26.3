@@ -10,12 +10,13 @@ import net.minecraft.client.renderer.rendertype.LayeringTransform;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.resources.Identifier;
+import net.neoforged.neoforge.client.event.RegisterRenderPipelinesEvent;
 
 public final class NoDepthLayer {
     private NoDepthLayer() {
     }
 
-    private static final RenderPipeline LINES_NO_DEPTH_PIPELINE = RenderPipelines.register(
+    private static final RenderPipeline LINES_NO_DEPTH_PIPELINE = (
         RenderPipeline.builder(RenderPipelines.LINES_SNIPPET)
             .withLocation(Identifier.fromNamespaceAndPath("seedcrackerx", "pipeline/lines_no_depth"))
             .withColorTargetState(ColorTargetState.DEFAULT)
@@ -24,7 +25,7 @@ public final class NoDepthLayer {
     );
 
     private static final OitPipelineSet LINES_NO_DEPTH_OIT_PIPELINE = OitPipelineSet.builder(
-                    "seedcrackerx_no_depth",
+                    Identifier.fromNamespaceAndPath("seedcrackerx", "no_depth"),
                     RenderPipeline.builder(RenderPipelines.OIT_LINES_SNIPPET)
             )
             .withoutDepthTest()
@@ -36,4 +37,9 @@ public final class NoDepthLayer {
             .setLayeringTransform(LayeringTransform.VIEW_OFFSET_Z_LAYERING)
             .createRenderSetup()
     );
+
+    public static void registerPipelines(RegisterRenderPipelinesEvent event) {
+        event.registerPipeline(LINES_NO_DEPTH_PIPELINE);
+        event.registerOitPipelineSet(LINES_NO_DEPTH_OIT_PIPELINE);
+    }
 }

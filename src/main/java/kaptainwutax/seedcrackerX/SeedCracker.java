@@ -3,18 +3,27 @@ package kaptainwutax.seedcrackerX;
 import com.mojang.logging.LogUtils;
 import kaptainwutax.seedcrackerX.api.SeedCrackerAPI;
 import kaptainwutax.seedcrackerX.config.Config;
+import kaptainwutax.seedcrackerX.config.ConfigScreen;
 import kaptainwutax.seedcrackerX.cracker.storage.DataStorage;
 import kaptainwutax.seedcrackerX.finder.FinderQueue;
 import kaptainwutax.seedcrackerX.init.ClientCommands;
+import kaptainwutax.seedcrackerX.render.NoDepthLayer;
 import kaptainwutax.seedcrackerX.util.Database;
-import net.fabricmc.api.ModInitializer;
-import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
-import net.fabricmc.loader.api.FabricLoader;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
+import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
+import net.neoforged.neoforge.common.NeoForge;
 import org.slf4j.Logger;
 
 import java.util.ArrayList;
+import java.util.ServiceLoader;
 
-public class SeedCracker implements ModInitializer {
+@Mod(value = SeedCracker.MOD_ID, dist = Dist.CLIENT)
+public class SeedCracker {
+    public static final String MOD_ID = "seedcrackerx";
     public static final Logger LOGGER = LogUtils.getLogger();
     public static final ArrayList<SeedCrackerAPI> entrypoints = new ArrayList<>();
     private static SeedCracker INSTANCE;
@@ -24,17 +33,17 @@ public class SeedCracker implements ModInitializer {
         return INSTANCE;
     }
 
-    @Override
-    public void onInitialize() {
+    public SeedCracker(IEventBus modBus, ModContainer container) {
         INSTANCE = this;
         Config.load();
         Features.init(Config.get().getVersion());
-        FabricLoader.getInstance().getEntrypointContainers("seedcrackerx", SeedCrackerAPI.class).forEach(entrypoint ->
-                entrypoints.add(entrypoint.getEntrypoint()));
+        ServiceLoader.load(SeedCrackerAPI.class, SeedCracker.class.getClassLoader()).forEach(entrypoints::add);
 
+        modBus.addListener(NoDepthLayer::registerPipelines);
         FinderQueue.registerEvents();
-
-        ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> ClientCommands.registerCommands(dispatcher));
+        NeoForge.EVENT_BUS.addListener((RegisterClientCommandsEvent event) -> ClientCommands.registerCommands(event.getDispatcher()));
+        container.registerExtensionPoint(IConfigScreenFactory.class,
+                (mod, parent) -> new ConfigScreen().getConfigScreenByCloth(parent));
 
         Database.fetchSeeds();
     }
